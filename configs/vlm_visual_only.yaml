@@ -1,0 +1,6 @@
+# Section 4.6 control: VLM visual features only, no text-derived conditioning.
+base: vlm_full.yaml
+vlm:
+  visual_only: true
+output: runs/vlm_visual_only
+variant: vlm_visual_only

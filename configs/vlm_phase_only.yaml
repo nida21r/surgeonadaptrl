@@ -1,0 +1,6 @@
+# Section 4.6 control: phase prompt bank only, to separate context sources.
+base: vlm_full.yaml
+vlm:
+  banks: [phase]
+output: runs/vlm_phase_only
+variant: vlm_phase_only

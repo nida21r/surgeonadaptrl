@@ -1,0 +1,4 @@
+base: main.yaml
+variant: video_il
+disabled_components: [safety_refinement]
+source: table_5
