@@ -1,0 +1,6 @@
+base: vlm_full.yaml
+variant: vlm_ablation_no_adapters
+disabled_components: [adapter_modules]
+vlm:
+  enabled: true
+output: runs/vlm_ablation_no_adapters

@@ -1,0 +1,6 @@
+base: vlm_full.yaml
+variant: vlm_ablation_no_phase
+disabled_components: [phase_conditioning]
+vlm:
+  enabled: true
+output: runs/vlm_ablation_no_phase

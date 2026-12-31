@@ -69,3 +69,7 @@ The constraint configuration limits velocity to 15 mm/s and force to 30 mN while
 The evaluation modules provide trajectory error, phase accuracy, and Surgeon Style Fidelity. Statistical utilities include paired t-tests, McNemar tests, and Bonferroni correction. Single-run contrasts are descriptive; inferential comparisons require paired outcomes across independent seeds.
 
 The repository contains training and evaluation code. Experimental metrics are calculated from the supplied datasets and model checkpoints.
+
+## Reproducibility
+
+`REPRODUCE.md` documents the environment, data and checkpoint inputs, and the command sequence that regenerates the reported results. It covers the phase-annotation reliability check (`scripts/check_phase_annotations.py`), adaptation-time summary (`scripts/summarize_adaptation_time.py`), paired statistical tests (`scripts/recompute_statistics.py`), and full-VLM motion-component ablations (`scripts/run_full_vlm_ablations.py` with `configs/vlm_ablation_no_adapters.yaml`, `configs/vlm_ablation_no_phase.yaml`, and `configs/vlm_ablation_no_primitives.yaml`).
