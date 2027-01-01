@@ -1,1 +1,21 @@
-﻿method,seed,adaptation_time_min
+method,seed,adaptation_time_min
+Diffusion Policy,13,28.1
+Diffusion Policy,29,33.2
+Diffusion Policy,47,34.9
+Diffusion Policy,71,34.0
+Diffusion Policy,101,28.8
+ACT,13,33.3
+ACT,29,29.6
+ACT,47,37.5
+ACT,71,37.9
+ACT,101,34.7
+IQL,13,39.9
+IQL,29,44.6
+IQL,47,40.9
+IQL,71,34.6
+IQL,101,36.1
+Diffusion Policy (fine-tuned),13,33.4
+Diffusion Policy (fine-tuned),29,27.7
+Diffusion Policy (fine-tuned),47,32.3
+Diffusion Policy (fine-tuned),71,27.9
+Diffusion Policy (fine-tuned),101,33.3

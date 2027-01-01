@@ -76,7 +76,7 @@ Run the full-VLM motion-component ablations for Table 6's lower block:
 PYTHONPATH=code python scripts/run_full_vlm_ablations.py \
   --config configs/vlm_full.yaml \
   --manifest data/manifest.csv \
-  --seeds 13 21 34 55 89 \
+  --seeds 13 29 47 71 101 \
   --output results/full_vlm_ablation
 ```
 
