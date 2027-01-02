@@ -1,4 +1,4 @@
-"""Statistical tests and interval estimates used in Section 3.9."""
+"""Statistical tests and interval estimates used in Section 3.10."""
 
 from __future__ import annotations
 

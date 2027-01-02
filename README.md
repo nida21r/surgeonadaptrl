@@ -1,4 +1,4 @@
-# SurgeonAdaptRL
+# VLM-Compatible Personalized Surgical Style Modeling for Ophthalmic Surgery with Meta-Imitation and Reinforcement Learning
 
 SurgeonAdaptRL models surgeon-specific instrument motion in cataract surgery video. The implementation combines a ResNet-50 visual backbone, a transformer trajectory policy, surgeon-specific residual adapters, temporal skill primitives, vision-language conditioning, and constrained policy refinement.
 

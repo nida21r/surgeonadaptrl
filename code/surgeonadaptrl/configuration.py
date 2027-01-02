@@ -94,7 +94,7 @@ class VLMConfig:
     visual_checkpoint: str = ""
     text_checkpoint: str = ""
     seed: int = 13
-    # Section 4.6 controls:
+    # Section 4.2 controls:
     #   visual_only     -- context is the VLM visual embedding alone.
     #   shuffle_prompts -- break video--text correspondence in time.
     visual_only: bool = False

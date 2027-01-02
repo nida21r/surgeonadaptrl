@@ -1,4 +1,4 @@
-"""Trajectory representation and motion descriptors for Sections 3.1 and 3.3."""
+"""Trajectory representation and motion descriptors for Sections 3.1 and 3.4."""
 
 from __future__ import annotations
 

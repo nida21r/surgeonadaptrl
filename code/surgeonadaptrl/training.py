@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader, DistributedSampler
 
 from .configuration import ExperimentConfig
 from .data import SurgicalSequenceDataset, quantize_displacements
-from .policy import PolicyOutput, SurgeonPolicy
+from .policy import PolicyOutput, SurgeonAdaptRL
 from .runtime import DistributedContext, atomic_save, capture_state, reduce_mean, set_seed
 from .safety import DualVariables, PrimalDualObjective, SafetyEnvironment
 from .style import SurgeonStyleFidelity
@@ -94,7 +94,7 @@ def primitive_seed(phases: Tensor, maximum: int = 12) -> Tensor:
 class BasePolicyTrainer:
     def __init__(
         self,
-        model: SurgeonPolicy,
+        model: SurgeonAdaptRL,
         config: ExperimentConfig,
         context: DistributedContext,
     ) -> None:
@@ -158,7 +158,7 @@ class BasePolicyTrainer:
 
 
 class MetaTrainer:
-    def __init__(self, model: SurgeonPolicy, config: ExperimentConfig, device: torch.device) -> None:
+    def __init__(self, model: SurgeonAdaptRL, config: ExperimentConfig, device: torch.device) -> None:
         self.model = model
         self.config = config
         self.device = device

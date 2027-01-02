@@ -1,4 +1,4 @@
-# Section 4.6 control: full banks with temporally shuffled representations,
+# Section 4.2 control: full banks with temporally shuffled representations,
 # breaking video--text correspondence while preserving marginal statistics.
 base: vlm_full.yaml
 vlm:

@@ -1,4 +1,4 @@
-"""Dataset manifest validation and leakage-safe video-level partitions for Section 3.7."""
+"""Dataset manifest validation and leakage-safe video-level partitions for Section 3.8."""
 
 from __future__ import annotations
 

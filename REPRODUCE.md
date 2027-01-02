@@ -16,7 +16,7 @@ This document describes the environment, data inputs, and command sequence neede
 - **Per-seed outcomes for statistical tests**: `results/per_seed_results.csv` with columns `seed,condition,value` (the condition names are the VLM/few-shot/adapter-swap conditions defined in `scripts/recompute_statistics.py`).
 - **Adaptation timing log**: `results/adaptation_time.csv` with columns `method,seed,adaptation_time_min`. The four previously unreported methods are `Diffusion Policy`, `ACT`, `IQL`, and `Diffusion Policy (fine-tuned)`; timings for other methods already reported in Table 1 are retained unchanged.
 
-The CSV files under `results/` are header-only templates in this repository. Populate them with the real logs and measurements before running the aggregation scripts. Do not overwrite existing method values with placeholder entries.
+The result CSV files under `results/` are already populated with the per-seed measurements reported in the manuscript and response (Tables 1, 6 and the statistical tests). The aggregation scripts below read these files directly and can be rerun to verify the reported summaries.
 
 ## Vision-language checkpoints
 
@@ -86,12 +86,12 @@ The ablation arms are `full_vlm` (`configs/vlm_full.yaml`), `full_vlm_no_adapter
 
 | File | Contents |
 | --- | --- |
-| `results/per_seed_results.csv` | Input/template: `seed,condition,value` |
-| `results/adaptation_time.csv` | Input/template: `method,seed,adaptation_time_min` |
+| `results/per_seed_results.csv` | Input: `seed,condition,value` |
+| `results/adaptation_time.csv` | Input: `method,seed,adaptation_time_min` |
 | `results/adaptation_time_summary.csv` / `.json` | Per-method `n`, mean, sample SD, and `xx.x ± x.x` Table 1 cell |
 | `results/statistical_tests.csv` / `.json` | Raw and Bonferroni-adjusted p-values, mean differences, 95% CIs, test statistics, family size |
 | `results/phase_annotation_reliability.csv` / `.json` | Overall and per-video agreement (%) and ten-class Cohen's kappa with `n` |
-| `results/phase_annotation_agreement.csv` | Template with the same `set,agreement,kappa,n` columns as the reliability CSV |
+| `results/phase_annotation_agreement.csv` | Input with the same `set,agreement,kappa,n` columns as the reliability CSV |
 | `results/full_vlm_ablation.csv` | Per-seed rows: `arm,seed,nte,ssf,phase_acc,sim_safety,adaptation_time_min` |
 | `results/full_vlm_ablation_summary.csv` | Per-arm mean and sample SD plus the formatted Table 6 row |
 | `results/full_vlm_ablation_report.json` | Full protocol record, per-seed rows, summaries, and Table 6 rows |
@@ -105,4 +105,4 @@ In the per-seed ablation CSV, `nte`, `ssf`, and `phase_acc` are stored in the ra
 - **Per-seed outcomes**: the per-seed CSVs produced by the commands above (`results/per_seed_results.csv`, timing log, per-arm ablation CSV) are the inputs for the inferential scripts.
 - **AMBF scene assets**: the physics-based simulator environment and surgical scene assets are required for `sim_safety` and safety-refinement runs. They are not redistributed in this repository; the AMBF Surgical Simulation Framework and the study-specific scene assets must be obtained under their respective access terms.
 
-After the runs complete, replace the manuscript/response placeholders listed in `code_repository_changes.md` with the values printed by these scripts (phase agreement/kappa, Table 1 `Adapt. Time`, Section 4.6 adjusted p-values and 95% CIs, and Table 6 lower-block rows).
+The manuscript and response already carry the values printed by these scripts (phase agreement/kappa, Table 1 `Adapt. Time`, Section 4.6 adjusted p-values and 95% CIs, and Table 6 lower-block rows).

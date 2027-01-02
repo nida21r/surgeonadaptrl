@@ -1,4 +1,4 @@
-"""Deterministic atomic training-state persistence for Section 3.9."""
+"""Deterministic atomic training-state persistence for Section 3.7."""
 
 from __future__ import annotations
 

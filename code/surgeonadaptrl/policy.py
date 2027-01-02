@@ -107,7 +107,7 @@ class PolicyOutput:
     hidden: Tensor
 
 
-class SurgeonPolicy(nn.Module):
+class SurgeonAdaptRL(nn.Module):
     def __init__(
         self,
         config: PolicyConfig,

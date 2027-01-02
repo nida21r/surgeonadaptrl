@@ -1,4 +1,4 @@
-"""Temporal phase models and phase-duration analysis for Sections 3.3 and 3.5."""
+"""Temporal phase models and phase-duration analysis for Sections 3.4 and 4.4."""
 
 from __future__ import annotations
 

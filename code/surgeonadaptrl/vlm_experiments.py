@@ -16,7 +16,7 @@ from torch.utils.data import DataLoader
 from .configuration import ExperimentConfig
 from .data import SurgicalSequenceDataset
 from .evaluation import paired_continuous
-from .policy import SurgeonPolicy
+from .policy import SurgeonAdaptRL
 from .runtime import DistributedContext, set_seed
 from .training import (
     BasePolicyTrainer,
@@ -55,7 +55,7 @@ def arm_config(base: ExperimentConfig, arm: str) -> ExperimentConfig:
 
 
 def split_manifest(manifest: str | Path, train_path: Path, test_path: Path, fraction: float = 0.8) -> tuple[Path, Path]:
-    """Video-level split with disjoint test videos (Section 4.6 protocol)."""
+    """Video-level split with disjoint test videos (Section 4.2 protocol)."""
     videos: dict[str, list[dict[str, str]]] = {}
     with Path(manifest).open("r", encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -76,7 +76,7 @@ def split_manifest(manifest: str | Path, train_path: Path, test_path: Path, frac
 
 
 @torch.no_grad()
-def evaluate(model: SurgeonPolicy, loader: DataLoader, config: ExperimentConfig, device: torch.device) -> dict[str, float]:
+def evaluate(model: SurgeonAdaptRL, loader: DataLoader, config: ExperimentConfig, device: torch.device) -> dict[str, float]:
     """Trajectory error (NTE), Surgeon Style Fidelity, and phase accuracy."""
     model.eval()
     errors: list[float] = []
@@ -118,7 +118,7 @@ def train_and_evaluate(
 ) -> dict[str, float]:
     """Train one arm under the shared budget and evaluate on held-out videos."""
     set_seed(seed)
-    model = SurgeonPolicy(config.policy, config.data.phases, vlm=config.vlm).to(device)
+    model = SurgeonAdaptRL(config.policy, config.data.phases, vlm=config.vlm).to(device)
     context = DistributedContext(rank=0, local_rank=0, world_size=1, device=device)
     loader = DataLoader(
         SurgicalSequenceDataset(
@@ -166,7 +166,7 @@ def run_comparison(
     seed: int = 13,
     arms: Sequence[str] = ARMS,
 ) -> dict:
-    """Run the Section 4.6 protocol and write a JSON report with paired tests."""
+    """Run the Section 4.2 protocol and write a JSON report with paired tests."""
     output_path = Path(output)
     output_path.mkdir(parents=True, exist_ok=True)
     train_manifest, test_manifest = split_manifest(manifest, output_path / "train_manifest.csv", output_path / "test_manifest.csv")
@@ -178,7 +178,7 @@ def run_comparison(
         results[arm] = train_and_evaluate(config, train_manifest, test_manifest, seed, device)
         logger.info("arm=%s metrics=%s", arm, results[arm])
     report: dict = {
-        "protocol": "Section 4.6 VLM-conditioning comparison",
+        "protocol": "Section 4.2 VLM-conditioning comparison",
         "seed": seed,
         "encoder_backend": base.vlm.backend,
         "results": results,
@@ -205,7 +205,7 @@ def paired_statistics(
     reference: str = "g0",
     comparisons: int | None = None,
 ) -> dict[str, dict[str, dict[str, float]]]:
-    """Paired t-tests with Bonferroni correction across seeds (Section 3.8)."""
+    """Paired t-tests with Bonferroni correction across seeds (Section 3.10)."""
     arms = [arm for arm in per_seed if arm != reference]
     total = comparisons or len(arms)
     output: dict[str, dict[str, dict[str, float]]] = {}

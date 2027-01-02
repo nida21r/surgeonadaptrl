@@ -9,7 +9,7 @@ from torch import Tensor, nn
 
 from .configuration import VLMConfig
 
-# Study-specific ten-class phase taxonomy (manuscript Section 3.3).
+# Study-specific ten-class phase taxonomy (manuscript Section 3.4).
 PHASE_TERMS: tuple[str, ...] = (
     "idle",
     "toric marking",
